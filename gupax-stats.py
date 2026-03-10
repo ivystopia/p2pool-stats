@@ -60,6 +60,7 @@ def render():
             network_stats = json.loads(reader.read())
         with open(os.path.join(P2POOL_PATH, "local", "stratum"), "r") as reader:
             local_stats = json.loads(reader.read())
+        workers = local_stats.get("workers", [])
         workers_concat = []
         for w in workers:
             w_list = w.split(",")
